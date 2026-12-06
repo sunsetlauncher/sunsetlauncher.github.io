@@ -1082,23 +1082,9 @@ a.os:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.08);tr
 
   /* ──────────────────────────────────────────────────────────────
      DOWNLOAD CONFIG
-     Point REPO at your GitHub repository. Every download button is
-     resolved to:
-
-       https://github.com/<REPO>/releases/latest/download/<ASSET>
-
-     Keep the asset filenames stable between releases, or pin
-     RELEASE_TAG to a specific tag (e.g. "v2.4.1") and use the
-     versioned filenames in ASSETS.
+     All download links point to the same Windows installer.
      ────────────────────────────────────────────────────────────── */
-  const REPO = "sunsetlauncher/sunset-launcher";
-  const RELEASE_TAG = "latest";
-  const ASSETS = {
-    windows: "SunsetLauncher-Setup.exe",
-    linux: "SunsetLauncher.AppImage",
-    macos: "SunsetLauncher.dmg",
-    portable: "SunsetLauncher-Portable.zip"
-  };
+  const DOWNLOAD_URL = "https://github.com/sunsetlauncher/sunsetlauncher.github.io/releases/download/Release/SunsetLauncher.exe";
 
   /* ──────────────────────────────────────────────────────────────
      LANGUAGE — Polish is the source language in the markup.
@@ -1234,22 +1220,17 @@ a.os:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.08);tr
     }
   };
 
-  const repoURL = "https://github.com/" + REPO;
-  const downloadBase = RELEASE_TAG === "latest"
-    ? repoURL + "/releases/latest/download"
-    : repoURL + "/releases/download/" + RELEASE_TAG;
+  const repoURL = "https://github.com/sunsetlauncher/sunset-launcher";
+
+  // Every download link → the same direct installer
+  document.querySelectorAll("[data-dl]").forEach(a => {
+    a.href = DOWNLOAD_URL;
+  });
 
   // Repository links
   document.querySelectorAll("[data-repo]").forEach(a => {
     const path = a.dataset.repo;
     a.href = repoURL + (path === "root" ? "" : "/" + path);
-  });
-
-  // Download buttons → direct release assets
-  document.querySelectorAll("[data-dl]").forEach(a => {
-    const asset = ASSETS[a.dataset.dl];
-    if (!asset) return;
-    a.href = downloadBase + "/" + asset;
   });
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
