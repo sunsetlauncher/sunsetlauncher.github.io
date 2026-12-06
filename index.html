@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="pl" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunset Launcher — Minecraft na pełnej prędkości</title>
+<meta name="description" content="Sunset Launcher to darmowy, otwarty launcher Minecrafta stworzony dla jednego celu: wydajności. Do 6,6× więcej klatek, start w sekundę, zero telemetrii. Windows już dostępny — Linux i macOS wkrótce.">
+<meta name="theme-color" content="#fdf6f0">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Sunset Launcher — Minecraft na pełnej prędkości">
+<meta property="og:description" content="Darmowy, otwarty launcher Minecrafta stworzony dla wydajności. Do 6,6× więcej klatek. Zero telemetrii.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='.2' y2='1'%3E%3Cstop offset='0' stop-color='%23ffb37a'/%3E%3Cstop offset='.5' stop-color='%23ff6f8f'/%3E%3Cstop offset='1' stop-color='%23c964c9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='27' r='17' fill='url(%23s)'/%3E%3Cpath d='M9 35q6-2 12 0t12 .4M7 40c5-2 10-2 15 .2s10 2 15 .2M13 46c4-1.6 8-1.6 12 .2s8 1.8 12 .4M19 51c3.5-1.4 7-1.4 10.5 .2s7 1.6 10.5 .4' stroke='%23d95fb0' stroke-width='3.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.remove('no-js');</script>
+<style>
+/* ============================================================
+   Sunset Launcher — light edition
+   ============================================================ */
+:root{
+  --paper:#fdf6f0;
+  --paper-2:#fffaf6;
+  --card:#fffdfc;
+  --ink:#2b1526;
+  --muted:#6f5768;
+  --dim:#7d6576;
+  --coral:#ff6b4a;
+  --rose:#ef3d79;
+  --magenta:#c22aa4;
+  --violet:#7b4bd8;
+  --gold:#e79a2f;
+  --line:rgba(58,22,45,.10);
+  --line-2:rgba(58,22,45,.17);
+  --glass:rgba(255,255,255,.62);
+  --shadow:0 28px 70px -34px rgba(96,35,72,.38);
+  --font-display:"Space Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --grad-sun:linear-gradient(100deg,#ff9a5f,#f4417f 50%,#9a5cff);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:96px}
+body{
+  margin:0;min-height:100%;
+  font-family:var(--font-body);font-size:16px;line-height:1.62;
+  color:var(--ink);background:var(--paper);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;line-height:1.05;letter-spacing:-.028em;margin:0;text-wrap:balance;color:var(--ink)}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+code{font-family:var(--font-mono);font-size:.88em;color:#b0255c;background:rgba(239,61,121,.07);border:1px solid rgba(239,61,121,.14);padding:1px 5px;border-radius:5px}
+::selection{background:#ef3d79;color:#fff}
+:focus-visible{outline:2px solid #c02a63;outline-offset:3px;border-radius:6px}
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:#f8ece5}
+::-webkit-scrollbar-thumb{background:#dcc2cf;border-radius:99px;border:3px solid #f8ece5}
+
+/* backdrop: sunrise on warm paper + grain */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(78% 55% at 50% -14%,rgba(255,166,116,.55),transparent 66%),
+    radial-gradient(46% 42% at 94% 0%,rgba(238,118,198,.32),transparent 70%),
+    radial-gradient(58% 52% at 2% 40%,rgba(168,138,255,.22),transparent 72%),
+    linear-gradient(180deg,#fff2e7 0%,#fdf6f0 40%,#fbf1ea 100%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;
+}
+
+/* layout helpers */
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+@media (max-width:620px){.wrap{width:calc(100% - 32px)}}
+.section{position:relative;padding:clamp(72px,9vw,118px) 0}
+.section-head{max-width:660px;margin-bottom:clamp(34px,4vw,58px)}
+.section-head h2{font-size:clamp(2rem,3.7vw,3.15rem);margin-top:18px}
+.section-head .lede{margin-top:16px}
+.lede{font-size:1.02rem;color:var(--muted);max-width:58ch}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font:600 11px/1 var(--font-mono);letter-spacing:.15em;text-transform:uppercase;
+  color:#a8235a;background:rgba(239,61,121,.08);
+  border:1px solid rgba(239,61,121,.25);border-radius:999px;padding:9px 13px;
+}
+.eyebrow::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--rose);box-shadow:0 0 10px 2px rgba(239,61,121,.55)}
+.grad-text{
+  background:linear-gradient(96deg,#a8235a 0%,#c22aa4 58%,#6b3cc9 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  padding-bottom:.08em;
+}
+
+/* buttons */
+.btn{
+  --btn-pad:14px 22px;
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:var(--btn-pad);border-radius:999px;border:1px solid transparent;
+  font-weight:600;font-size:14.5px;letter-spacing:-.005em;text-decoration:none;
+  white-space:nowrap;cursor:pointer;overflow:hidden;
+  transition:transform .25s ease,box-shadow .25s ease,background .25s ease,border-color .25s ease;
+}
+.btn svg{flex:none}
+.btn:active{transform:translateY(1px) scale(.995)}
+.btn--primary{
+  color:#2c0c1d;
+  background:linear-gradient(100deg,#ffa062,#f4417f 52%,#9a5cff);
+  box-shadow:0 16px 34px -16px rgba(239,61,121,.6),inset 0 1px 0 rgba(255,255,255,.6);
+}
+.btn--primary::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.6) 46%,transparent 62%);
+  transform:translateX(-130%);transition:transform .7s ease;
+}
+.btn--primary:hover{transform:translateY(-2px);box-shadow:0 24px 44px -18px rgba(239,61,121,.7),inset 0 1px 0 rgba(255,255,255,.65)}
+.btn--primary:hover::after{transform:translateX(130%)}
+.btn--ghost{
+  color:var(--ink);background:rgba(255,255,255,.8);border-color:var(--line-2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 24px -22px rgba(96,35,72,.5);
+}
+.btn--ghost:hover{background:#fff;border-color:rgba(58,22,45,.28);transform:translateY(-2px);box-shadow:0 16px 30px -24px rgba(96,35,72,.6)}
+.btn--sm{--btn-pad:10px 16px;font-size:13.5px}
+.btn__arrow{transition:transform .25s ease}
+.btn:hover .btn__arrow{transform:translateX(3px)}
+
+/* top progress line */
+.progress{
+  position:fixed;top:0;left:0;height:2px;width:var(--progress,0%);z-index:80;
+  background:linear-gradient(90deg,var(--coral),var(--rose) 55%,var(--violet));
+  box-shadow:0 0 14px rgba(239,61,121,.5);
+  transition:width .08s linear;
+}
+
+/* ============================================================
+   Navigation
+   ============================================================ */
+.nav{position:fixed;top:0;left:0;right:0;z-index:70;transition:background .35s ease,border-color .35s ease,backdrop-filter .35s ease}
+.nav__inner{height:76px;display:flex;align-items:center;gap:26px}
+.nav.is-scrolled{
+  background:rgba(255,249,244,.82);
+  -webkit-backdrop-filter:blur(20px) saturate(140%);
+  backdrop-filter:blur(20px) saturate(140%);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;font-family:var(--font-display);font-weight:600;font-size:17.5px;letter-spacing:-.025em;white-space:nowrap;color:var(--ink)}
+.brand__mark{width:34px;height:34px;filter:drop-shadow(0 6px 14px rgba(220,50,130,.22))}
+.brand em{font-style:normal;color:var(--dim);font-weight:500}
+.nav__links{display:flex;gap:2px;margin-left:10px}
+.nav__links a{
+  text-decoration:none;font-size:14px;color:var(--muted);
+  padding:9px 13px;border-radius:10px;transition:color .2s,background .2s;
+}
+.nav__links a:hover{color:var(--ink);background:rgba(58,22,45,.06)}
+.nav__actions{margin-left:auto;display:flex;align-items:center;gap:9px}
+.icon-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:38px;height:38px;border-radius:50%;
+  color:var(--muted);background:rgba(255,255,255,.7);
+  border:1px solid var(--line);text-decoration:none;
+  transition:color .2s,background .2s,border-color .2s,transform .2s;
+}
+.icon-btn:hover{color:var(--ink);background:#fff;border-color:var(--line-2);transform:translateY(-1px)}
+.lang{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid var(--line)}
+.lang button{
+  appearance:none;border:0;background:transparent;color:var(--dim);cursor:pointer;
+  font:600 10.5px/1 var(--font-mono);letter-spacing:.08em;padding:6px 8px;border-radius:999px;
+  transition:color .2s,background .25s,box-shadow .25s;
+}
+.lang button:hover{color:var(--ink)}
+.lang button[aria-pressed="true"]{
+  color:#2c0c1d;background:linear-gradient(100deg,#ffb06b,#f4417f);
+  box-shadow:0 4px 12px -5px rgba(239,61,121,.55);
+}
+.nav__toggle{
+  display:none;width:40px;height:40px;border-radius:12px;cursor:pointer;
+  background:rgba(255,255,255,.8);border:1px solid var(--line);
+  position:relative;
+}
+.nav__toggle span{
+  position:absolute;left:11px;right:11px;height:1.6px;border-radius:2px;
+  background:var(--ink);transition:transform .28s ease,opacity .2s ease,top .28s ease;
+}
+.nav__toggle span:nth-child(1){top:16px}
+.nav__toggle span:nth-child(2){top:22px}
+.nav.menu-open .nav__toggle span:nth-child(1){top:19px;transform:rotate(45deg)}
+.nav.menu-open .nav__toggle span:nth-child(2){top:19px;transform:rotate(-45deg)}
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero{position:relative;overflow:clip;padding:clamp(122px,15vw,170px) 0 clamp(70px,8vw,104px)}
+.hero__grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(36px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(2.7rem,5.55vw,4.55rem);line-height:.98;letter-spacing:-.042em}
+.hero__sub{margin-top:24px;font-size:clamp(1rem,1.15vw,1.1rem);color:var(--muted);max-width:35ch}
+.hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero__meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:24px;font-size:12.5px;color:var(--muted)}
+.hero__meta > span{display:inline-flex;align-items:center;gap:7px}
+.hero__meta svg{color:#159c6b;opacity:1}
+.soon-pill{
+  font:600 10px/1 var(--font-mono);letter-spacing:.09em;text-transform:uppercase;
+  color:#8a5410;border:1px solid rgba(231,154,47,.42);
+  background:rgba(255,196,107,.24);padding:7px 10px;border-radius:999px;
+}
+.hero__trust{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px;font-size:12.5px;color:var(--dim)}
+.hero__trust span{display:inline-flex;align-items:center;gap:7px}
+
+/* stage */
+.stage{position:relative;perspective:1600px;z-index:1}
+.stage::before{
+  content:"";position:absolute;z-index:-1;left:50%;top:-14%;width:126%;aspect-ratio:1;
+  transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,168,110,.42),rgba(244,86,140,.22) 36%,rgba(150,100,240,.16) 58%,transparent 70%);
+  filter:blur(38px);
+}
+.app{
+  position:relative;border-radius:20px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.14);color:#f9f0f8;
+  --ink:#f9f0f8;--muted:#bcaecb;--dim:#a392b2;
+  background:linear-gradient(165deg,rgba(42,26,56,.95),rgba(13,8,21,.98) 62%);
+  box-shadow:0 50px 110px -42px rgba(80,22,60,.55),0 20px 40px -30px rgba(80,22,60,.35),inset 0 1px 0 rgba(255,255,255,.08);
+  transform:rotateY(calc(-7deg + var(--px,0)*6deg)) rotateX(calc(4deg + var(--py,0)*-4deg));
+  transition:transform .7s cubic-bezier(.2,.7,.2,1);
+}
+.app__bar{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.025)}
+.dots{display:flex;gap:5px}
+.dots i{width:8px;height:8px;border-radius:50%;background:#43304f}
+.app__bar-title{font:500 10px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-inline:auto}
+.app__status{display:inline-flex;align-items:center;gap:6px;font:600 9.5px/1 var(--font-mono);color:#7ee2b8;background:rgba(80,220,160,.09);border:1px solid rgba(80,220,160,.24);padding:5px 8px;border-radius:99px}
+.app__status::before{content:"";width:5px;height:5px;border-radius:50%;background:#6ee7b7;box-shadow:0 0 8px #34d399}
+.app__body{display:grid;grid-template-columns:134px 1fr}
+.app__side{padding:12px 9px;border-right:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.014);display:flex;flex-direction:column;gap:3px}
+.inst{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;font-size:10.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inst__dot{width:16px;height:16px;border-radius:5px;background:#302142;flex:none}
+.inst.is-active{color:#fff;background:linear-gradient(90deg,rgba(255,95,143,.18),rgba(255,95,143,.02));box-shadow:inset 0 0 0 1px rgba(255,120,150,.2)}
+.inst.is-active .inst__dot{background:linear-gradient(135deg,#ff9a6b,#c052c9);box-shadow:0 0 12px rgba(255,110,140,.45)}
+.app__add{margin-top:7px;padding:7px;border-radius:8px;border:1px dashed rgba(255,255,255,.13);font-size:9.5px;color:var(--dim);text-align:center}
+.app__main{padding:15px 15px 13px;min-width:0}
+.app__row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.app__label{font:500 9px/1 var(--font-mono);letter-spacing:.15em;text-transform:uppercase;color:var(--dim)}
+.app__name{font-family:var(--font-display);font-size:16px;font-weight:600;margin-top:5px;letter-spacing:-.015em;color:var(--ink)}
+.fps{text-align:right;line-height:1;flex:none}
+.fps b{display:block;font:600 30px/1 var(--font-mono);letter-spacing:-.04em;background:linear-gradient(100deg,#ffd2aa,#ff8fae 55%,#c69bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fps span{display:block;margin-top:6px;font:500 8.5px/1 var(--font-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.chart{position:relative;margin:13px 0 12px;padding:7px 9px 0;border-radius:11px;border:1px solid rgba(255,255,255,.06);background:linear-gradient(180deg,rgba(255,255,255,.03),transparent)}
+.chart::before{
+  content:"";position:absolute;inset:7px 9px 0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:100% 22px;border-radius:8px;
+}
+.chart svg{position:relative;width:100%;height:70px;overflow:visible}
+.chart__line{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.9s cubic-bezier(.3,.8,.3,1) .15s;vector-effect:non-scaling-stroke}
+.app.is-live .chart__line{stroke-dashoffset:0}
+.chart__area{opacity:0;transition:opacity 1.2s ease .5s}
+.app.is-live .chart__area{opacity:1}
+.chart__dot{opacity:0;transition:opacity .6s ease 1.5s}
+.app.is-live .chart__dot{opacity:1}
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px}
+.mod{display:flex;align-items:center;gap:7px;font-size:10px;color:var(--muted);min-width:0}
+.mod em{font-style:normal;margin-left:auto;font:600 8.5px/1 var(--font-mono);color:#ffb08f;white-space:nowrap}
+.tick{display:grid;place-items:center;width:13px;height:13px;border-radius:4px;flex:none;background:rgba(255,95,143,.14);color:#ff9ab8;font-size:8px;font-weight:700}
+.app__play{
+  margin-top:12px;display:flex;align-items:center;justify-content:center;gap:7px;width:100%;
+  padding:10px;border-radius:10px;font-weight:700;font-size:11.5px;color:#2c0c1d;
+  background:linear-gradient(100deg,#ffb06b,#ff5f8f 55%,#a473ff);
+  box-shadow:0 10px 26px -12px rgba(255,95,143,.8),inset 0 1px 0 rgba(255,255,255,.5);
+}
+.app__play small{font-weight:600;font-size:9.5px;opacity:.65}
+
+/* floating chips — kept dark, like the mock-up */
+.float{
+  position:absolute;z-index:2;display:flex;align-items:center;gap:10px;
+  padding:11px 14px;border-radius:14px;color:#bcaecb;
+  --ink:#f9f0f8;--muted:#bcaecb;--dim:#a392b2;
+  background:rgba(22,14,32,.92);border:1px solid rgba(255,255,255,.16);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:0 26px 50px -28px rgba(60,10,40,.7);font-size:11px;
+  animation:floaty 8s ease-in-out infinite;
+}
+.float strong{display:block;font:600 15px/1.2 var(--font-mono);color:var(--ink);letter-spacing:-.02em}
+.float small{display:block;font-size:9.5px;color:var(--dim);letter-spacing:.02em}
+.float__glyph{
+  display:grid;place-items:center;width:32px;height:32px;border-radius:10px;flex:none;
+  background:linear-gradient(140deg,rgba(255,143,98,.22),rgba(180,108,255,.2));
+  border:1px solid rgba(255,150,160,.24);color:#ffb3c6;
+}
+.float--a{top:-20px;left:-34px}
+.float--b{bottom:-26px;right:-30px;animation-delay:-3.5s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* water reflection under the app window */
+.ripples{
+  position:absolute;left:50%;bottom:-58px;transform:translateX(-50%);
+  width:min(600px,94%);display:grid;gap:7px;justify-items:center;
+  pointer-events:none;z-index:-1;filter:blur(.4px);
+}
+.ripples i{
+  display:block;height:2.5px;width:var(--w);border-radius:99px;
+  background:linear-gradient(90deg,transparent,rgba(239,61,121,.85) 20%,rgba(194,42,164,.8) 52%,rgba(123,75,216,.7) 80%,transparent);
+  opacity:var(--o,.6);animation:drift 7s ease-in-out infinite;animation-delay:var(--d,0s);
+}
+@keyframes drift{0%,100%{transform:translateX(0) scaleX(1)}50%{transform:translateX(6px) scaleX(.96)}}
+
+/* ============================================================
+   Marquee
+   ============================================================ */
+.marquee{padding:10px 0 clamp(40px,5vw,64px);overflow:hidden}
+.marquee__label{text-align:center;font:500 10.5px/1 var(--font-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:24px}
+.marquee__viewport{
+  overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+}
+.marquee__track{display:flex;width:max-content;animation:marquee 38s linear infinite}
+.marquee__viewport:hover .marquee__track{animation-play-state:paused}
+.marquee__group{display:flex;align-items:center;gap:46px;padding-right:46px}
+.marquee__item{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font-family:var(--font-display);font-size:15px;font-weight:500;color:rgba(43,21,38,.44)}
+.marquee__item i{width:4px;height:4px;border-radius:50%;background:rgba(239,61,121,.8);box-shadow:0 0 8px rgba(239,61,121,.5)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ============================================================
+   Stats strip
+   ============================================================ */
+.stats-wrap{border-block:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.15))}
+.stats{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{position:relative;padding:clamp(24px,3vw,36px) clamp(16px,2.4vw,30px)}
+.stat + .stat::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:1px;background:linear-gradient(180deg,transparent,var(--line-2),transparent)}
+.stat b{
+  display:block;font-family:var(--font-display);font-weight:600;
+  font-size:clamp(1.85rem,2.9vw,2.5rem);line-height:1;letter-spacing:-.035em;
+  background:linear-gradient(100deg,#e0502f,#d62a6a 55%,#7b4bd8);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.stat span{display:block;margin-top:9px;font-size:12.5px;color:var(--dim);letter-spacing:.01em}
+/* ============================================================
+   Feature bento
+   ============================================================ */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:flex;flex-direction:column;
+  padding:clamp(22px,2.5vw,32px);border-radius:22px;
+  border:1px solid var(--line);
+  background:linear-gradient(172deg,#fffdfc,#fff7f3);
+  box-shadow:0 20px 46px -40px rgba(96,35,72,.5);
+  transition:border-color .3s ease,transform .3s ease,box-shadow .3s ease;
+}
+.card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s ease;
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),rgba(239,61,121,.10),transparent 62%);
+}
+.card:hover{border-color:rgba(58,22,45,.2);transform:translateY(-2px);box-shadow:0 30px 60px -42px rgba(96,35,72,.5)}
+.card:hover::before{opacity:1}
+.card--lg{grid-column:span 7}
+.card--md{grid-column:span 5}
+.card--sm{grid-column:span 4}
+.card__icon{
+  display:grid;place-items:center;width:42px;height:42px;border-radius:12px;flex:none;
+  background:linear-gradient(150deg,rgba(255,150,110,.24),rgba(168,130,255,.17));
+  border:1px solid rgba(239,61,121,.18);color:#c8326e;
+}
+.card h3{font-size:1.14rem;margin-top:18px;letter-spacing:-.02em}
+.card p{margin-top:9px;font-size:.92rem;color:var(--muted)}
+.card__tag{position:absolute;top:20px;right:20px;font:600 9.5px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);background:rgba(255,255,255,.7);padding:6px 8px;border-radius:99px}
+.budget{margin-top:auto;padding-top:28px;display:grid;gap:11px}
+.budget__row{display:grid;grid-template-columns:58px 1fr 50px;align-items:center;gap:11px;font:500 10.5px/1 var(--font-mono);color:var(--dim)}
+.budget__track{height:7px;border-radius:99px;background:rgba(58,22,45,.08);overflow:hidden}
+.budget__track i{display:block;height:100%;width:var(--w);border-radius:inherit;background:linear-gradient(90deg,#cbb7c4,#a48da8)}
+.budget__row:last-child .budget__track i{background:linear-gradient(90deg,#ff9a5f,#f4417f 55%,#9a5cff);box-shadow:0 0 14px rgba(239,61,121,.4)}
+.budget b{text-align:right;color:var(--ink);font-weight:600}
+
+/* ============================================================
+   Performance
+   ============================================================ */
+.perf{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(28px,4.5vw,60px);align-items:center}
+.perf__note{margin-top:22px;font-size:12.5px;color:var(--muted);padding-left:16px;border-left:2px solid rgba(239,61,121,.45);max-width:40ch}
+.perf__note b{color:var(--ink);font-weight:600}
+.lowstat{display:flex;gap:26px;margin-top:28px;flex-wrap:wrap}
+.lowstat div{font-size:11px;color:var(--dim);letter-spacing:.02em}
+.lowstat b{display:block;margin-top:5px;font:600 17px/1 var(--font-mono);color:var(--ink)}
+.lowstat b s{text-decoration:none;color:var(--dim);font-size:12px;margin-inline:3px}
+.bench{
+  border:1px solid var(--line);border-radius:26px;padding:clamp(22px,3vw,34px);
+  background:linear-gradient(172deg,#fffdfc,#fff7f3);
+  box-shadow:0 30px 70px -46px rgba(96,35,72,.5);
+}
+.bench__head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.bench__head span{font:600 10px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.bench__head b{font:600 12px/1 var(--font-mono);color:#b1461f}
+.bars{display:grid;gap:20px}
+.bar__top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px;font-size:12.5px;color:var(--muted)}
+.bar__val{display:inline-flex;align-items:center;gap:8px}
+.bar__val b{font:600 12.5px/1 var(--font-mono);color:var(--ink);letter-spacing:-.01em}
+.chip{font:600 9px/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;padding:4px 6px;border-radius:99px}
+.chip--base{color:var(--dim);border:1px solid var(--line)}
+.chip--mult{color:#a8421f;background:rgba(255,160,90,.16);border:1px solid rgba(240,140,70,.32)}
+.bar__track{height:11px;border-radius:99px;background:rgba(58,22,45,.08);border:1px solid rgba(58,22,45,.05);overflow:hidden}
+.bar__fill{position:relative;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#cbb7c4,#a48da8);transition:width 1.5s cubic-bezier(.2,.8,.25,1)}
+.bar:nth-child(2) .bar__fill{transition-delay:.12s}
+.bar:nth-child(3) .bar__fill{transition-delay:.24s}
+.bars.is-in .bar__fill{width:var(--w)}
+.bar.is-sunset .bar__fill{background:linear-gradient(90deg,#ff9d5f,#f4417f 52%,#9a5cff);box-shadow:0 0 20px rgba(239,61,121,.4)}
+.bar.is-sunset .bar__fill::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);
+  transform:translateX(-100%);animation:shimmer 3.6s ease-in-out infinite;
+}
+@keyframes shimmer{0%{transform:translateX(-100%)}55%,100%{transform:translateX(220%)}}
+
+/* ============================================================
+   Steps
+   ============================================================ */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{
+  position:relative;overflow:hidden;padding:clamp(24px,2.6vw,32px);
+  border-radius:22px;border:1px solid var(--line);
+  background:linear-gradient(172deg,#fffdfc,#fff7f3);
+  box-shadow:0 20px 46px -42px rgba(96,35,72,.5);
+}
+.step::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(239,61,121,.55),transparent)}
+.step__num{display:inline-block;font:600 11px/1 var(--font-mono);letter-spacing:.14em;color:#c02a63}
+.step h3{margin-top:14px;font-size:1.12rem}
+.step p{margin-top:8px;font-size:.9rem;color:var(--muted)}
+.step__ghost{
+  position:absolute;right:14px;top:6px;font-family:var(--font-display);font-weight:700;
+  font-size:5rem;line-height:1;color:rgba(58,22,45,.055);pointer-events:none;user-select:none;
+}
+/* ============================================================
+   Download / CTA — a sunset panel on warm paper
+   ============================================================ */
+.cta-panel{
+  position:relative;overflow:hidden;border-radius:32px;
+  padding:clamp(34px,6vw,78px) clamp(20px,4vw,48px);
+  text-align:center;color:#fdf6f0;
+  --ink:#fdf6f0;--muted:#cdb6c9;--dim:#b8a1b2;
+  border:1px solid rgba(255,255,255,.1);
+  background:
+    radial-gradient(120% 150% at 50% -25%,rgba(255,120,140,.38),transparent 58%),
+    linear-gradient(180deg,#2e1136,#180a23 72%);
+  box-shadow:0 54px 110px -55px rgba(72,20,60,.85);
+}
+.cta-panel::before{
+  content:"";position:absolute;left:50%;bottom:-150px;width:min(800px,115%);aspect-ratio:1;
+  transform:translateX(-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,130,110,.24),rgba(200,90,220,.1) 45%,transparent 68%);
+  filter:blur(20px);
+}
+.cta-panel > *{position:relative}
+.cta-panel .eyebrow{color:#ffc3d6;background:rgba(255,120,150,.11);border-color:rgba(255,120,150,.28)}
+.cta-panel h2{font-size:clamp(2.1rem,4.3vw,3.5rem);letter-spacing:-.035em;margin-top:18px;color:#fff7f2}
+.cta-panel .lede{margin:18px auto 0;max-width:44ch;color:#cdb6c9}
+.cta-panel .btn{margin-top:30px}
+.cta-panel code{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16);color:#ffc6d6}
+.os-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:800px;margin:38px auto 0;text-align:left}
+.os{
+  position:relative;display:flex;align-items:center;gap:12px;
+  padding:16px;border-radius:16px;border:1px solid rgba(255,255,255,.13);
+  background:rgba(255,255,255,.045);text-decoration:none;
+  transition:border-color .25s,background .25s,transform .25s;
+}
+a.os:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.08);transform:translateY(-2px)}
+.os:not(.os--soon){border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.07)}
+.os__icon{
+  display:grid;place-items:center;width:38px;height:38px;border-radius:11px;flex:none;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#dcc8da;
+}
+.os__name{display:block;font-weight:600;font-size:13.5px;color:#fff6f0;letter-spacing:-.01em}
+.os__meta{display:block;margin-top:3px;font:500 10px/1.3 var(--font-mono);color:var(--dim);letter-spacing:.02em}
+.os--active{
+  border-color:rgba(255,120,150,.5)!important;
+  background:linear-gradient(150deg,rgba(255,120,150,.18),rgba(164,115,255,.1))!important;
+  box-shadow:0 16px 36px -22px rgba(255,95,143,.9);
+}
+.os--active .os__icon{color:#ffc0d2;border-color:rgba(255,140,170,.34);background:rgba(255,95,143,.14)}
+.os__badge{
+  position:absolute;top:-8px;right:10px;padding:4px 7px;border-radius:99px;
+  font:600 8.5px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;
+  background:linear-gradient(100deg,#ffb06b,#ff5f8f);color:#2c0c1d;
+  box-shadow:0 4px 12px rgba(255,95,143,.4);
+}
+.os--soon{cursor:default}
+.os--soon .os__icon{color:#a08bab;opacity:.7}
+.os--soon .os__meta{color:#d9b98c}
+.os--soon .os__name{color:#cbb6c8}
+.os__badge--soon{
+  background:rgba(255,201,120,.16);color:#ffd8a3;
+  border:1px solid rgba(255,201,120,.32);box-shadow:none;
+}
+.cta-small{margin-top:26px;font-size:11.5px;color:var(--dim)}
+.cta-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:12px;font-size:12px}
+.cta-links a{color:#d7c2d2;text-decoration:underline;text-decoration-color:rgba(255,255,255,.25);text-underline-offset:3px}
+.cta-links a:hover{color:#fff;text-decoration-color:rgba(255,255,255,.55)}
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+.faq-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(28px,4.5vw,64px);align-items:start}
+.faq-aside{position:sticky;top:110px}
+.faq-aside h2{font-size:clamp(1.9rem,3.4vw,2.7rem);margin-top:18px}
+.faq-aside .lede{margin-top:16px}
+.faq-aside .btn{margin-top:24px}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:20px 2px;cursor:pointer;list-style:none;color:var(--ink);
+  font-family:var(--font-display);font-weight:500;font-size:1.02rem;letter-spacing:-.012em;
+  transition:color .2s;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:#b0255c}
+.faq__plus{position:relative;flex:none;width:20px;height:20px;border-radius:50%;border:1px solid var(--line-2);transition:transform .3s ease,background .3s,border-color .3s}
+.faq__plus::before,.faq__plus::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--muted);border-radius:2px}
+.faq__plus::before{width:8px;height:1.5px}
+.faq__plus::after{width:1.5px;height:8px}
+.faq details[open] .faq__plus{transform:rotate(45deg);background:rgba(239,61,121,.1);border-color:rgba(239,61,121,.45)}
+.faq details[open] .faq__plus::before,.faq details[open] .faq__plus::after{background:#c8326e}
+.faq__a{padding:0 34px 22px 2px;color:var(--muted);font-size:.93rem;line-height:1.65;max-width:62ch;animation:fade-in .35s ease both}
+.faq__a a{color:#b0255c;text-decoration-color:rgba(194,42,100,.35);text-underline-offset:3px}
+@keyframes fade-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+/* ============================================================
+   Footer
+   ============================================================ */
+.footer{
+  border-top:1px solid var(--line);padding:clamp(44px,6vw,68px) 0 32px;
+  font-size:13px;color:var(--dim);
+  background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.65));
+}
+.footer__grid{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:36px}
+.footer__brand p{margin-top:16px;max-width:32ch;line-height:1.65;color:var(--muted)}
+.footer h4{font:600 10px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:4px 0 16px}
+.footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.footer a{text-decoration:none;color:var(--dim);transition:color .2s}
+.footer a:hover{color:var(--ink)}
+.footer__bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:clamp(32px,4vw,52px);padding-top:22px;border-top:1px solid var(--line);font-size:11.5px}
+.status{display:inline-flex;align-items:center;gap:8px;color:var(--muted)}
+.status::before{content:"";width:6px;height:6px;border-radius:50%;background:#16a34a;box-shadow:0 0 10px rgba(22,163,74,.6)}
+.disclaimer{margin-top:16px;font-size:10.5px;line-height:1.65;color:#9b8694;max-width:74ch}
+
+/* ============================================================
+   Reveal & responsive
+   ============================================================ */
+[data-reveal]{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+[data-reveal].is-in{opacity:1;transform:none}
+.no-js [data-reveal]{opacity:1;transform:none}
+
+@media (max-width:1120px){
+  .float{display:none}
+}
+@media (max-width:980px){
+  .hero{padding-top:112px}
+  .hero__grid{grid-template-columns:1fr;gap:48px}
+  .hero__sub{max-width:46ch}
+  .stage{width:min(560px,100%);margin-inline:auto}
+  .hero__copy{max-width:640px}
+  .perf{grid-template-columns:1fr}
+  .perf__note{max-width:52ch}
+  .faq-grid{grid-template-columns:1fr}
+  .faq-aside{position:static}
+  .footer__grid{grid-template-columns:1.4fr repeat(3,1fr);gap:26px}
+}
+@media (max-width:880px){
+  html{scroll-padding-top:88px}
+  .nav__links{
+    position:fixed;top:86px;left:12px;right:12px;margin:0;
+    flex-direction:column;gap:2px;padding:10px;border-radius:18px;
+    background:rgba(255,250,246,.98);border:1px solid var(--line-2);
+    -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
+    box-shadow:0 34px 70px -34px rgba(96,35,72,.5);
+    opacity:0;visibility:hidden;transform:translateY(-10px);
+    transition:opacity .25s ease,transform .25s ease,visibility .25s;
+  }
+  .nav.menu-open .nav__links{opacity:1;visibility:visible;transform:none}
+  .nav__links a{padding:12px 14px;font-size:15px;border-radius:10px}
+  .nav__toggle{display:block}
+  .nav__actions{gap:8px}
+  .brand{margin-right:auto}
+}
+@media (max-width:760px){
+  .bento{grid-template-columns:1fr}
+  .card--lg,.card--md,.card--sm{grid-column:auto}
+  .steps{grid-template-columns:1fr}
+  .os-grid{grid-template-columns:1fr;max-width:430px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3)::before{display:none}
+  .stat:nth-child(odd)::before{display:none}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .footer__grid{grid-template-columns:1fr 1fr}
+  .footer__brand{grid-column:1 / -1}
+  .card__tag{display:none}
+  .app__bar-title{display:none}
+}
+@media (max-width:560px){
+  .nav__actions .icon-btn{display:none}
+  .app__body{grid-template-columns:1fr}
+  .app__side{display:none}
+  .hero h1{font-size:clamp(2.5rem,10vw,3rem)}
+  .hero__actions .btn{flex:1 1 100%}
+  .hero__trust{gap:12px}
+  .mods{grid-template-columns:1fr 1fr}
+  .footer__bottom{flex-direction:column;align-items:flex-start}
+  .cta-links{gap:8px 14px}
+  .btn--nav{display:none}
+}
+@media (max-width:400px){
+  .brand em{display:none}
+  .stats{grid-template-columns:1fr}
+  .stat::before{display:none!important}
+  .stat + .stat{border-top:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  html{scroll-behavior:auto}
+  .marquee__track{animation:none}
+  [data-reveal]{opacity:1;transform:none}
+  .app{transform:none!important}
+  .chart__line{stroke-dashoffset:0!important}
+  .chart__area,.chart__dot{opacity:1!important}
+}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <linearGradient id="lg-sun" x1="0" y1="0" x2=".2" y2="1">
+      <stop offset="0" stop-color="#ffb173"/><stop offset=".5" stop-color="#ff5d8f"/><stop offset="1" stop-color="#d363d8"/>
+    </linearGradient>
+    <linearGradient id="lg-rip" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d3247c"/><stop offset=".6" stop-color="#a72fb0"/><stop offset="1" stop-color="#6d33c9"/>
+    </linearGradient>
+  </defs>
+  <symbol id="logo" viewBox="0 0 64 64">
+    <circle cx="32" cy="27" r="17" fill="url(#lg-sun)"/>
+    <g stroke="url(#lg-rip)" stroke-linecap="round" fill="none">
+      <path d="M9 35c4-1.7 8-1.7 12 .1s8 1.8 12 .2 8-1.8 11-.3" stroke-width="3.2" opacity=".9"/>
+      <path d="M7 40c5-2 10-2 15 .2s10 2 15 .2 8-1.6 12-.6" stroke-width="3.4" opacity=".78"/>
+      <path d="M13 45.5c4-1.6 8-1.6 12 .2s8 1.8 12 .4 7-1.4 10-.2" stroke-width="3" opacity=".62"/>
+      <path d="M19 50.5c3.5-1.4 7-1.4 10.5 .2s7 1.6 10.5 .4" stroke-width="2.6" opacity=".45"/>
+    </g>
+  </symbol>
+</svg>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="#top" aria-label="Sunset Launcher — strona główna" data-i18n-aria="nav.home">
+      <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
+      <span>Sunset <em>Launcher</em></span>
+    </a>
+    <nav class="nav__links" id="nav-menu" aria-label="Nawigacja główna" data-i18n-aria="nav.primary">
+      <a href="#features" data-i18n="nav.features">Funkcje</a>
+      <a href="#performance" data-i18n="nav.performance">Wydajność</a>
+      <a href="#download" data-i18n="nav.download">Pobierz</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    </nav>
+    <div class="nav__actions">
+      <div class="lang" role="group" aria-label="Język" data-i18n-aria="nav.lang">
+        <button type="button" data-lang="pl" aria-pressed="true" lang="pl">PL</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+      <a class="icon-btn" data-repo="root" href="https://github.com/sunsetlauncher/sunset-launcher" target="_blank" rel="noopener" aria-label="Sunset Launcher na GitHubie" data-i18n-aria="nav.github" title="GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 12 .5Z"/></svg>
+      </a>
+      <a class="btn btn--primary btn--sm btn--nav" href="#download">
+        <span data-i18n="nav.cta">Pobierz</span>
+        <svg class="btn__arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0 5-5m-5 5-5-5"/></svg>
+      </a>
+      <button class="nav__toggle" id="nav-toggle" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <span class="eyebrow" data-reveal data-i18n="hero.eyebrow">v2.4.1 „Złota godzina”</span>
+        <h1 data-reveal style="--d:.06s" data-i18n="hero.title">Koniec z <span class="grad-text">zacięciami.</span></h1>
+        <p class="hero__sub" data-reveal style="--d:.12s" data-i18n="hero.sub">
+          Sunset Launcher przebudowuje ścieżkę renderowania Minecrafta, ogranicza churn pamięci i przenosi cię do ekranu tytułowego w około sekundę. Każda klatka, za którą zapłaciłeś — wreszcie na ekranie.
+        </p>
+        <div class="hero__actions" data-reveal style="--d:.18s">
+          <a class="btn btn--primary" data-dl="windows" href="https://github.com/sunsetlauncher/sunset-launcher/releases/latest">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4"/><path d="M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg>
+            <span data-dl-label data-i18n="cta.download">Pobierz dla Windows</span>
+          </a>
+          <a class="btn btn--ghost" data-repo="root" href="https://github.com/sunsetlauncher/sunset-launcher" target="_blank" rel="noopener">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            <span data-i18n="hero.source">Zobacz kod</span>
+          </a>
+        </div>
+        <div class="hero__meta" data-reveal style="--d:.24s">
+          <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5.5 5.5L20 6.5"/></svg> <span data-i18n="hero.free">Darmowy i otwarty</span></span>
+          <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5.5 5.5L20 6.5"/></svg> <span data-i18n="hero.telemetry">Zero telemetrii</span></span>
+          <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5.5 5.5L20 6.5"/></svg> <span data-i18n="hero.size">~25 MB</span></span>
+          <span class="soon-pill" data-i18n="hero.soon">Linux i macOS wkrótce</span>
+        </div>
+      </div>
+
+      <div class="stage" aria-hidden="true">
+        <div class="app" id="app">
+          <div class="app__bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="app__bar-title">Sunset Launcher</span>
+            <span class="app__status" data-i18n="app.ready">Gotowy</span>
+          </div>
+          <div class="app__body">
+            <div class="app__side">
+              <div class="inst is-active"><span class="inst__dot"></span> Sunrise SMP</div>
+              <div class="inst"><span class="inst__dot"></span> All the Mods 10</div>
+              <div class="inst"><span class="inst__dot"></span> Skyblock</div>
+              <div class="inst"><span class="inst__dot"></span> Create: Above</div>
+              <div class="inst"><span class="inst__dot"></span> Vanilla 1.21.4</div>
+              <div class="app__add" data-i18n="app.new">+ Nowa instancja</div>
+            </div>
+            <div class="app__main">
+              <div class="app__row">
+                <div>
+                  <div class="app__label" data-i18n="app.instance">Instancja</div>
+                  <div class="app__name">Sunrise SMP</div>
+                </div>
+                <div class="fps"><b data-count="487">0</b><span data-i18n="app.fps">fps · zbalansowany</span></div>
+              </div>
+              <div class="chart">
+                <svg viewBox="0 0 340 72" fill="none" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="chart-line" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0" stop-color="#ffb06b"/><stop offset=".55" stop-color="#ff5f8f"/><stop offset="1" stop-color="#b46cff"/>
+                    </linearGradient>
+                    <linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#ff5f8f" stop-opacity=".3"/><stop offset="1" stop-color="#ff5f8f" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <path class="chart__area" d="M0 56C22 52 34 44 52 46S80 34 102 38S134 24 158 28S192 16 216 22S252 10 278 14S316 6 338 8L338 72L0 72Z" fill="url(#chart-fill)"/>
+                  <path class="chart__line" pathLength="1" d="M0 56C22 52 34 44 52 46S80 34 102 38S134 24 158 28S192 16 216 22S252 10 278 14S316 6 338 8" stroke="url(#chart-line)" stroke-width="2" stroke-linecap="round"/>
+                  <circle class="chart__dot" cx="338" cy="8" r="7" fill="#ff8fae" opacity=".2"/>
+                  <circle class="chart__dot" cx="338" cy="8" r="3.2" fill="#ffe0ea"/>
+                </svg>
+              </div>
+              <div class="mods">
+                <div class="mod"><span class="tick">✓</span> Sodium <em>+214</em></div>
+                <div class="mod"><span class="tick">✓</span> Lithium</div>
+                <div class="mod"><span class="tick">✓</span> Iris <em>+shaders</em></div>
+                <div class="mod"><span class="tick">✓</span> FerriteCore</div>
+              </div>
+              <div class="app__play">▶ <span data-i18n="app.launch">Uruchom</span> <small>1.21.4 · Fabric</small></div>
+            </div>
+          </div>
+        </div>
+        <div class="ripples">
+          <i style="--w:94%;--o:.8"></i>
+          <i style="--w:82%;--o:.65;--d:.4s"></i>
+          <i style="--w:88%;--o:.55;--d:.9s"></i>
+          <i style="--w:70%;--o:.45;--d:1.4s"></i>
+          <i style="--w:76%;--o:.35;--d:.2s"></i>
+          <i style="--w:54%;--o:.25;--d:1.8s"></i>
+        </div>
+        <div class="float float--a">
+          <span class="float__glyph">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 5 13h6l-1 9 8-11h-6l1-9Z"/></svg>
+          </span>
+          <div><strong>1.2 s</strong><small data-i18n="float.cold">zimny start</small></div>
+        </div>
+        <div class="float float--b">
+          <span class="float__glyph">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 7 7 9 4-2 7-4.6 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <div><strong>0</strong><small data-i18n="float.telemetry">zapytań telemetrii</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="marquee" aria-label="Supported mod loaders and launchers">
+    <div class="wrap"><p class="marquee__label" data-i18n="marquee.label">Obsługuje wszystko, w co już grasz</p></div>
+    <div class="marquee__viewport">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span class="marquee__item"><i></i> Fabric</span>
+          <span class="marquee__item"><i></i> NeoForge</span>
+          <span class="marquee__item"><i></i> Forge</span>
+          <span class="marquee__item"><i></i> Quilt</span>
+          <span class="marquee__item"><i></i> Iris</span>
+          <span class="marquee__item"><i></i> Sodium</span>
+          <span class="marquee__item"><i></i> Lithium</span>
+          <span class="marquee__item"><i></i> Modrinth</span>
+          <span class="marquee__item"><i></i> CurseForge</span>
+          <span class="marquee__item"><i></i> <span data-i18n="marquee.optifine">import z OptiFine</span></span>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
+          <span class="marquee__item"><i></i> Fabric</span>
+          <span class="marquee__item"><i></i> NeoForge</span>
+          <span class="marquee__item"><i></i> Forge</span>
+          <span class="marquee__item"><i></i> Quilt</span>
+          <span class="marquee__item"><i></i> Iris</span>
+          <span class="marquee__item"><i></i> Sodium</span>
+          <span class="marquee__item"><i></i> Lithium</span>
+          <span class="marquee__item"><i></i> Modrinth</span>
+          <span class="marquee__item"><i></i> CurseForge</span>
+          <span class="marquee__item"><i></i> <span data-i18n="marquee.optifine">import z OptiFine</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-wrap" data-reveal>
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><b data-i18n="stat.fps">6,6×</b><span data-i18n="stat.fps.label">średni wzrost FPS</span></div>
+        <div class="stat"><b data-i18n="stat.launch">1,2 s</b><span data-i18n="stat.launch.label">zimny start do menu</span></div>
+        <div class="stat"><b data-i18n="stat.memory">68%</b><span data-i18n="stat.memory.label">mniej obciążenia pamięci</span></div>
+        <div class="stat"><b data-i18n="stat.telemetry">0</b><span data-i18n="stat.telemetry.label">wywołań telemetrii — nigdy</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow" data-i18n="features.eyebrow">Pod maską</span>
+        <h2 data-i18n="features.title">Szybkość to funkcja.</h2>
+        <p class="lede" data-i18n="features.lede">Większość launcherów uruchamia grę. Sunset Launcher usuwa się z drogi własnej grze — i zostaje tam.</p>
+      </div>
+      <div class="bento">
+        <article class="card card--lg" data-reveal>
+          <span class="card__tag" data-i18n="features.f1.tag">Ścieżka renderowania</span>
+          <span class="card__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4.2-6.2"/><circle cx="12" cy="18" r="1.6"/></svg>
+          </span>
+          <h3 data-i18n="features.f1.title">Czas klatki pod skalpelem</h3>
+          <p data-i18n="features.f1.body">Nie dokładamy po prostu modów wydajnościowych — przebudowujemy pętlę, która karmi twoje GPU. Siatki chunków są łączone w partie, alokacje buforowane, a wątek renderowania przestaje czekać na główny.</p>
+          <div class="budget" aria-hidden="true">
+            <div class="budget__row"><span>Vanilla</span><span class="budget__track"><i style="--w:100%"></i></span><b>24 ms</b></div>
+            <div class="budget__row"><span>Sunset</span><span class="budget__track"><i style="--w:25%"></i></span><b>6 ms</b></div>
+          </div>
+        </article>
+
+        <article class="card card--md" data-reveal style="--d:.06s">
+          <span class="card__tag" data-i18n="features.f2.tag">Uruchamianie</span>
+          <span class="card__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 5 13h6l-1 9 8-11h-6l1-9Z"/></svg>
+          </span>
+          <h3 data-i18n="features.f2.title">Natychmiastowy start</h3>
+          <p data-i18n="features.f2.body">Rozgrzana JVM, zindeksowany cache zasobów i leniwe ładowanie modów przenoszą cię od kliknięcia do ekranu tytułowego w około sekundę — nawet na laptopie z 2019 roku.</p>
+        </article>
+
+        <article class="card card--sm" data-reveal>
+          <span class="card__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg>
+          </span>
+          <h3 data-i18n="features.f3.title">Każdy loader, każdy pack</h3>
+          <p data-i18n="features.f3.body">Fabric, Forge, NeoForge, Quilt, Modrinth, CurseForge. Zaimportuj istniejącą instancję jednym kliknięciem i zostaw swoje światy dokładnie tam, gdzie są.</p>
+        </article>
+
+        <article class="card card--sm" data-reveal style="--d:.06s">
+          <span class="card__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h5m4 0h7"/><circle cx="11" cy="7" r="2.2"/><path d="M4 17h7m4 0h5"/><circle cx="13" cy="17" r="2.2"/><path d="M4 12h11m4 0h1"/><circle cx="17" cy="12" r="2.2"/></svg>
+          </span>
+          <h3 data-i18n="features.f4.title">Dostrojony do twojego sprzętu</h3>
+          <p data-i18n="features.f4.body">Sunset odczytuje twoje GPU, CPU i monitor, a potem dopasowuje render distance, simulation distance i profile modów. Jeśli się nie zgadzasz — przesuń jeden suwak.</p>
+        </article>
+
+        <article class="card card--sm" data-reveal style="--d:.12s">
+          <span class="card__icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 7 7 9 4-2 7-4.6 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <h3 data-i18n="features.f5.title">Nic nie dzwoni do domu</h3>
+          <p data-i18n="features.f5.body">Żadnego konta, analityki ani raportów awarii. Ustawienia leżą w zwykłym pliku, który możesz przeczytać, zmienić i usunąć. Podpisane aktualizacje cofniesz jednym kliknięciem.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="performance">
+    <div class="wrap perf">
+      <div class="section-head" style="margin-bottom:0" data-reveal>
+        <span class="eyebrow" data-i18n="perf.eyebrow">Benchmarki</span>
+        <h2 data-i18n="perf.title">Klatki, które czuć.</h2>
+        <p class="lede" data-i18n="perf.lede">1440p · render distance 12 chunków · Ryzen 5 5600 + RTX 3060 · 40 modów · średnia z 5 przebiegów.</p>
+        <p class="perf__note" data-i18n="perf.note"><b>To nie syntetyczne demo.</b> Prawdziwy świat survival z modami, bez shaderów. Twoje liczby będą inne — różnica nie.</p>
+        <div class="lowstat" aria-label="Dodatkowe wyniki benchmarku" data-i18n-aria="perf.lowstat.aria">
+          <div><span data-i18n="perf.low.1">1% najniższych</span><b>21 <s>→</s> 202</b></div>
+          <div><span data-i18n="perf.low.2">99. percentyl klatki</span><b>24 <s>→</s> 6 ms</b></div>
+          <div><span data-i18n="perf.low.3">Szczyt pamięci</span><b>4,1 <s>→</s> 1,8 GB</b></div>
+        </div>
+      </div>
+      <div class="bench" data-reveal style="--d:.08s">
+        <div class="bench__head"><span data-i18n="perf.chart">Średni FPS · więcej = lepiej</span><b>▲ 6,6×</b></div>
+        <div class="bars" id="bars">
+          <div class="bar">
+            <div class="bar__top"><span>Vanilla 1.21.4</span><span class="bar__val"><b>58</b><span class="chip chip--base" data-i18n="perf.base">baza</span></span></div>
+            <div class="bar__track"><div class="bar__fill" style="--w:15%"></div></div>
+          </div>
+          <div class="bar">
+            <div class="bar__top"><span>Sodium + Lithium</span><span class="bar__val"><b>121</b><span class="chip chip--mult">2,1×</span></span></div>
+            <div class="bar__track"><div class="bar__fill" style="--w:31.5%"></div></div>
+          </div>
+          <div class="bar is-sunset">
+            <div class="bar__top"><span>Sunset Launcher</span><span class="bar__val"><b>384</b><span class="chip chip--mult">6,6×</span></span></div>
+            <div class="bar__track"><div class="bar__fill" style="--w:100%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="setup">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow" data-i18n="steps.eyebrow">Prosta instalacja</span>
+        <h2 data-i18n="steps.title">Trzy kroki. Trzy minuty.</h2>
+        <p class="lede" data-i18n="steps.lede">Bez szukania Javy, bez archeologii konfiguracji, bez konta. Zainstaluj i graj w wersję, którą już masz.</p>
+      </div>
+      <div class="steps">
+        <div class="step" data-reveal>
+          <span class="step__ghost" aria-hidden="true">01</span>
+          <span class="step__num" data-i18n="steps.s1.num">KROK 01</span>
+          <h3 data-i18n="steps.s1.title">Pobierz instalator</h3>
+          <p data-i18n="steps.s1.body">Jeden mały instalator dla Windows 10 i 11 — wersje na Linuksa i macOS są w drodze. Żadnych zależności ani doklejonych pasków.</p>
+        </div>
+        <div class="step" data-reveal style="--d:.06s">
+          <span class="step__ghost" aria-hidden="true">02</span>
+          <span class="step__num" data-i18n="steps.s2.num">KROK 02</span>
+          <h3 data-i18n="steps.s2.title">Wskaż swoje światy</h3>
+          <p data-i18n="steps.s2.body">Sunset importuje istniejący folder <code>.minecraft</code> oraz instancje innych launcherów. Nic nie znika bez twojej zgody.</p>
+        </div>
+        <div class="step" data-reveal style="--d:.12s">
+          <span class="step__ghost" aria-hidden="true">03</span>
+          <span class="step__num" data-i18n="steps.s3.num">KROK 03</span>
+          <h3 data-i18n="steps.s3.title">Kliknij uruchom</h3>
+          <p data-i18n="steps.s3.body">Dobieramy mody, stroimy ustawienia i rozgrzewamy JVM. Ty dostajesz ekran tytułowy — i klatki, które za nim idą.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="download">
+    <div class="wrap">
+      <div class="cta-panel" data-reveal>
+        <span class="eyebrow" data-i18n="dl.eyebrow">Pobierz Sunset Launcher</span>
+        <h2 data-i18n="dl.title">Twój zachód słońca zaczyna się teraz.</h2>
+        <p class="lede" data-i18n="dl.lede">Darmowy, otwarty, waży około 25 MB. Build na Windows jest gotowy — Linux i macOS są w warsztacie.</p>
+        <a class="btn btn--primary" data-dl="windows" href="https://github.com/sunsetlauncher/sunset-launcher/releases/latest">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4"/><path d="M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg>
+          <span data-dl-label data-i18n="cta.download">Pobierz dla Windows</span>
+        </a>
+
+        <div class="os-grid">
+          <a class="os" data-os="windows" data-dl="windows" href="https://github.com/sunsetlauncher/sunset-launcher/releases/latest">
+            <span class="os__icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.2v8.2H3V3Zm9.8 0H21v8.2h-8.2V3ZM3 12.8h8.2V21H3v-8.2Zm9.8 0H21V21h-8.2v-8.2Z"/></svg>
+            </span>
+            <span>
+              <span class="os__name">Windows 10 / 11</span>
+              <span class="os__meta" data-i18n="dl.win.meta">.exe · instalator · 25 MB</span>
+            </span>
+            <span class="os__badge" data-os-badge hidden data-i18n="dl.badge.you">Twoje urządzenie</span>
+          </a>
+
+          <div class="os os--soon" data-os="linux">
+            <span class="os__icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 2.5 2.5L7 14"/><path d="M12.5 14H17"/></svg>
+            </span>
+            <span>
+              <span class="os__name">Linux</span>
+              <span class="os__meta" data-i18n="dl.linux.meta">.AppImage</span>
+            </span>
+            <span class="os__badge os__badge--soon" data-i18n="dl.badge.soon">Wkrótce</span>
+          </div>
+
+          <div class="os os--soon" data-os="macos">
+            <span class="os__icon" style="font-family:var(--font-mono);font-size:19px" aria-hidden="true">⌘</span>
+            <span>
+              <span class="os__name">macOS 12+</span>
+              <span class="os__meta" data-i18n="dl.mac.meta">.dmg · uniwersalny</span>
+            </span>
+            <span class="os__badge os__badge--soon" data-i18n="dl.badge.soon">Wkrótce</span>
+          </div>
+        </div>
+
+        <p class="cta-small" data-i18n="dl.small">Wymaga 64-bitowego Windows 10 lub 11. Minecraft: Java Edition jest wymagany i sprzedawany osobno. Wersje na Linuksa i macOS są w aktywnym rozwoju.</p>
+        <div class="cta-links">
+          <a data-dl="portable" href="https://github.com/sunsetlauncher/sunset-launcher/releases/latest" data-i18n="dl.portable">Wersja portable .zip</a>
+          <a data-repo="releases" href="https://github.com/sunsetlauncher/sunset-launcher/releases" target="_blank" rel="noopener" data-i18n="dl.all">Wszystkie wydania</a>
+          <a data-repo="root" href="https://github.com/sunsetlauncher/sunset-launcher" target="_blank" rel="noopener" data-i18n="dl.source">Zobacz kod</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="faq">
+    <div class="wrap faq-grid">
+      <div class="faq-aside" data-reveal>
+        <span class="eyebrow" data-i18n="faq.eyebrow">FAQ</span>
+        <h2 data-i18n="faq.title">Pytania i odpowiedzi.</h2>
+        <p class="lede" data-i18n="faq.lede">Reszta żyje w repozytorium — issues mile widziane, pull requesty świętowane.</p>
+        <a class="btn btn--ghost btn--sm" data-repo="issues" href="https://github.com/sunsetlauncher/sunset-launcher/issues" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3.1-6.8"/><path d="M21 3v6h-6"/></svg>
+          <span data-i18n="faq.cta">Zapytaj na GitHubie</span>
+        </a>
+      </div>
+      <div class="faq" data-reveal style="--d:.08s">
+        <details>
+          <summary><span data-i18n="faq.q1">Czy Sunset Launcher jest naprawdę darmowy?</span><span class="faq__plus" aria-hidden="true"></span></summary>
+          <div class="faq__a" data-i18n="faq.a1">Tak — licencja MIT, zero reklam, zero płatnego tieru i żadnego „przyspieszacza” za dopłatą. Kod jest na GitHubie, buildy na stronie wydań, a po instalacji całość działa offline.</div>
+        </details>
+        <details>
+          <summary><span data-i18n="faq.q2">Czy zepsuje moje mody lub światy?</span><span class="faq__plus" aria-hidden="true"></span></summary>
+          <div class="faq__a" data-i18n="faq.a2">Sunset importuje istniejące instancje, zamiast je przejmować. Światy i configi zostają w standardowym układzie, każda instancja ma własny profil modów, a każdą zmianę cofniesz jednym kliknięciem. Jeśli grasz już z Sodium, Iris albo OptiFine — import nadal działa.</div>
+        </details>
+        <details>
+          <summary><span data-i18n="faq.q3">Kiedy pojawią się wersje na Linuksa i macOS?</span><span class="faq__plus" aria-hidden="true"></span></summary>
+          <div class="faq__a" data-i18n="faq.a3">Obie są w aktywnym rozwoju. Windows wychodzi pierwszy, bo tam walidujemy zmiany w ścieżce renderowania; buildy na Linuksa i macOS dołączą, gdy launcher i auto-updater będą podpisane oraz notaryzowane. Obserwuj repozytorium — wydania ogłaszamy tam najpierw.</div>
+        </details>
+        <details>
+          <summary><span data-i18n="faq.q4">Czy muszę sam instalować Javę?</span><span class="faq__plus" aria-hidden="true"></span></summary>
+          <div class="faq__a" data-i18n="faq.a4">Nie. Sunset zarządza własnymi runtime'ami Temurin dla każdej wersji Minecrafta, aktualizuje je i uruchamia z dostrojonymi flagami. Możesz wskazać systemową JVM, jeśli wolisz, ale nie musisz.</div>
+        </details>
+        <details>
+          <summary><span data-i18n="faq.q5">Czy to bezpieczne na serwerach multiplayer?</span><span class="faq__plus" aria-hidden="true"></span></summary>
+          <div class="faq__a" data-i18n="faq.a5">Sunset mówi protokołem vanilla i nie wstrzykuje się do innych procesów, więc serwery widzą normalnego klienta. Modów wydajnościowych po stronie klienta pozwala większość serwerów; sprawdź regulamin konkretnego serwera, jeśli coś zmienia rozgrywkę.</div>
+        </details>
+        <details>
+          <summary><span data-i18n="faq.q6">Co dzieje się z moim kontem Microsoft?</span><span class="faq__plus" aria-hidden="true"></span></summary>
+          <div class="faq__a" data-i18n="faq.a6">Logujesz się przez oficjalny flow Microsoftu. Tokeny trafiają do keychaina systemu i nie są wysyłane nigdzie poza Microsoft i Mojang. Nie ma konta Sunset, bo nie ma serwera Sunset.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="#top" aria-label="Sunset Launcher — do góry" data-i18n-aria="footer.top">
+          <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
+          <span>Sunset <em>Launcher</em></span>
+        </a>
+        <p data-i18n="footer.blurb">Launcher, który traktuje twój sprzęt tak, jakby na siebie zarobił. Tworzony otwarcie, strojony publicznie.</p>
+      </div>
+      <div>
+        <h4 data-i18n="footer.col1">Produkt</h4>
+        <ul>
+          <li><a href="#features" data-i18n="footer.features">Funkcje</a></li>
+          <li><a href="#performance" data-i18n="footer.performance">Wydajność</a></li>
+          <li><a href="#setup" data-i18n="footer.setup">Instalacja</a></li>
+          <li><a href="#download" data-i18n="footer.download">Pobierz</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer.col2">Projekt</h4>
+        <ul>
+          <li><a data-repo="root" href="https://github.com/sunsetlauncher/sunset-launcher" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a data-repo="releases" href="https://github.com/sunsetlauncher/sunset-launcher/releases" target="_blank" rel="noopener" data-i18n="footer.releases">Wydania</a></li>
+          <li><a data-repo="blob/main/LICENSE" href="https://github.com/sunsetlauncher/sunset-launcher/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="footer.license">Licencja (MIT)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer.col3">Społeczność</h4>
+        <ul>
+          <li><a data-repo="issues" href="https://github.com/sunsetlauncher/sunset-launcher/issues" target="_blank" rel="noopener">Issues</a></li>
+          <li><a data-repo="discussions" href="https://github.com/sunsetlauncher/sunset-launcher/discussions" target="_blank" rel="noopener" data-i18n="footer.discussions">Dyskusje</a></li>
+          <li><a data-repo="watchers" href="https://github.com/sunsetlauncher/sunset-launcher/watchers" target="_blank" rel="noopener" data-i18n="footer.watch">Powiadomienia o wydaniach</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="year">2026</span> Sunset Launcher · <span data-i18n="footer.legal">licencja MIT · zero telemetrii, zero trackerów</span></span>
+      <span class="status" data-i18n="footer.status">Wszystkie systemy działają</span>
+    </div>
+    <p class="disclaimer" data-i18n="footer.disclaimer">Sunset Launcher to niezależny launcher zewnętrzny. Nie jest powiązany z Mojang Studios ani Microsoft, nie jest przez nie wspierany ani sponsorowany. Minecraft jest znakiem towarowym Mojang Synergies AB, użytym wyłącznie do opisania kompatybilności.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+
+  /* ──────────────────────────────────────────────────────────────
+     DOWNLOAD CONFIG
+     Point REPO at your GitHub repository. Every download button is
+     resolved to:
+
+       https://github.com/<REPO>/releases/latest/download/<ASSET>
+
+     Keep the asset filenames stable between releases, or pin
+     RELEASE_TAG to a specific tag (e.g. "v2.4.1") and use the
+     versioned filenames in ASSETS.
+     ────────────────────────────────────────────────────────────── */
+  const REPO = "sunsetlauncher/sunset-launcher";
+  const RELEASE_TAG = "latest";
+  const ASSETS = {
+    windows: "SunsetLauncher-Setup.exe",
+    linux: "SunsetLauncher.AppImage",
+    macos: "SunsetLauncher.dmg",
+    portable: "SunsetLauncher-Portable.zip"
+  };
+
+  /* ──────────────────────────────────────────────────────────────
+     LANGUAGE — Polish is the source language in the markup.
+     This dictionary only holds the English strings.
+     ────────────────────────────────────────────────────────────── */
+  const I18N_EN = {
+    "nav.home": "Sunset Launcher — home",
+    "nav.primary": "Primary navigation",
+    "nav.features": "Features",
+    "nav.performance": "Performance",
+    "nav.download": "Download",
+    "nav.faq": "FAQ",
+    "nav.lang": "Language",
+    "nav.github": "Sunset Launcher on GitHub",
+    "nav.cta": "Download",
+    "hero.eyebrow": "v2.4.1 “Golden Hour”",
+    "hero.title": "Sundown on <span class=\"grad-text\">stutter.</span>",
+    "hero.sub": "Sunset Launcher reshapes Minecraft's render path, trims memory churn, and gets you to the title screen in about a second. Every frame you paid for — finally delivered.",
+    "hero.source": "View source",
+    "hero.free": "Free & open source",
+    "hero.telemetry": "No telemetry",
+    "hero.size": "~25 MB",
+    "hero.soon": "Linux & macOS coming soon",
+    "cta.download": "Download for Windows",
+    "app.ready": "Ready",
+    "app.instance": "Instance",
+    "app.fps": "fps · balanced",
+    "app.new": "+ New instance",
+    "app.launch": "Launch",
+    "float.cold": "cold launch",
+    "float.telemetry": "telemetry calls",
+    "marquee.label": "Runs everything you already play",
+    "marquee.optifine": "OptiFine imports",
+    "stat.fps": "6.6×",
+    "stat.fps.label": "average FPS uplift",
+    "stat.launch": "1.2 s",
+    "stat.launch.label": "cold launch to menu",
+    "stat.memory": "68%",
+    "stat.memory.label": "less memory churn",
+    "stat.telemetry": "0",
+    "stat.telemetry.label": "telemetry calls, ever",
+    "features.eyebrow": "The engine room",
+    "features.title": "Fast is a feature.",
+    "features.lede": "Most launchers start the game. Sunset Launcher gets the game out of its own way — and keeps it there.",
+    "features.f1.tag": "Render path",
+    "features.f1.title": "Frame-time surgery",
+    "features.f1.body": "We don't just stack performance mods; we rebuild the loop that feeds your GPU. Chunk meshes are batched, allocations pooled, and the render thread stops waiting on the main thread.",
+    "features.f2.tag": "Startup",
+    "features.f2.title": "Instant launch",
+    "features.f2.body": "A pre-warmed JVM, an indexed asset cache, and lazy mod loading take you from click to title screen in about a second — even on a laptop from 2019.",
+    "features.f3.title": "Any loader, any pack",
+    "features.f3.body": "Fabric, Forge, NeoForge, Quilt, Modrinth, CurseForge. Import an existing instance in one click and keep your worlds exactly where they are.",
+    "features.f4.title": "Auto-tuned for your rig",
+    "features.f4.body": "Sunset reads your GPU, CPU, and display, then sets render distance, simulation distance, and mod profiles to match. Nudge one slider if you disagree.",
+    "features.f5.title": "Nothing phones home",
+    "features.f5.body": "No account wall, no analytics, no crash pings. Settings live in a plain file you can read, edit, and delete. Signed updates roll back in one click.",
+    "perf.eyebrow": "Benchmarks",
+    "perf.title": "Frames you can feel.",
+    "perf.lede": "1440p · 12-chunk render distance · Ryzen 5 5600 + RTX 3060 · 40 mods loaded · 5-run average.",
+    "perf.note": "<b>Not a synthetic demo.</b> A real modded survival world with shaders off. Your numbers will differ — the gap won't.",
+    "perf.lowstat.aria": "Additional benchmark results",
+    "perf.low.1": "1% lows",
+    "perf.low.2": "99th pct. frame",
+    "perf.low.3": "Memory peak",
+    "perf.chart": "Average FPS · higher is better",
+    "perf.base": "baseline",
+    "steps.eyebrow": "Lo-fi setup",
+    "steps.title": "Three steps. Three minutes.",
+    "steps.lede": "No Java hunt, no config archaeology, no account wall. Install it and play the version you already own.",
+    "steps.s1.num": "STEP 01",
+    "steps.s1.title": "Grab the build",
+    "steps.s1.body": "One small installer for Windows 10 and 11 — Linux and macOS builds are on the way. No dependencies to chase, no bundled toolbars.",
+    "steps.s2.num": "STEP 02",
+    "steps.s2.title": "Point it at your worlds",
+    "steps.s2.body": "Sunset imports your existing <code>.minecraft</code> folder and any instances it finds from other launchers. Nothing moves unless you say so.",
+    "steps.s3.num": "STEP 03",
+    "steps.s3.title": "Hit launch",
+    "steps.s3.body": "We pick the mods, tune the settings, and warm the JVM. You get the title screen — and the frames to go with it.",
+    "dl.eyebrow": "Get Sunset Launcher",
+    "dl.title": "Your sunset starts now.",
+    "dl.lede": "Free, open source, and around 25 MB. The Windows build is ready today — Linux and macOS are in the workshop.",
+    "dl.win.meta": ".exe installer · 25 MB",
+    "dl.badge.you": "Your device",
+    "dl.linux.meta": ".AppImage",
+    "dl.mac.meta": ".dmg · universal",
+    "dl.badge.soon": "Soon",
+    "dl.small": "Requires 64-bit Windows 10 or 11. Minecraft: Java Edition is required and sold separately. Linux and macOS builds are in active development.",
+    "dl.portable": "Portable .zip",
+    "dl.all": "All releases",
+    "dl.source": "Read the source",
+    "faq.eyebrow": "FAQ",
+    "faq.title": "Questions, answered.",
+    "faq.lede": "Everything else lives in the repo — issues welcome, pull requests celebrated.",
+    "faq.cta": "Ask on GitHub",
+    "faq.q1": "Is Sunset Launcher really free?",
+    "faq.a1": "Yes — MIT licensed, no ads, no premium tier, no “performance pass.” The source is on GitHub, the builds are on the releases page, and the whole thing runs offline once installed.",
+    "faq.q2": "Will it break my mods or my worlds?",
+    "faq.a2": "Sunset imports existing instances rather than taking them over. Worlds and configs stay in the standard layout, every instance keeps its own mod profile, and any change can be rolled back in one click. If you already play with Sodium, Iris, or an OptiFine setup, imports keep working.",
+    "faq.q3": "When do the Linux and macOS builds land?",
+    "faq.a3": "Both are in active development. Windows ships first because that's where the render-path work is being validated; Linux and macOS builds follow once the launcher and auto-updater are signed and notarized. Watch the repo — releases are announced there first.",
+    "faq.q4": "Do I need to install Java myself?",
+    "faq.a4": "No. Sunset manages its own Temurin runtimes per Minecraft version, keeps them patched, and runs them with tuned flags. You can point it at a system JVM if you prefer, but you never have to.",
+    "faq.q5": "Is it safe on multiplayer servers?",
+    "faq.a5": "Sunset speaks the vanilla protocol and doesn't inject into other processes, so servers see a normal client. Client-side performance mods are allowed on the vast majority of servers; check individual server rules for anything that changes gameplay.",
+    "faq.q6": "What happens to my Microsoft account?",
+    "faq.a6": "You sign in through Microsoft's official device-code flow. Tokens are kept in your operating system's keychain and are never sent anywhere except Microsoft and Mojang. There is no Sunset account, because there is no Sunset server.",
+    "footer.top": "Sunset Launcher — back to top",
+    "footer.blurb": "A launcher that treats your hardware like it paid for itself. Built in the open, tuned in public.",
+    "footer.col1": "Product",
+    "footer.col2": "Project",
+    "footer.col3": "Community",
+    "footer.features": "Features",
+    "footer.performance": "Performance",
+    "footer.setup": "Setup",
+    "footer.download": "Download",
+    "footer.releases": "Releases",
+    "footer.license": "License (MIT)",
+    "footer.discussions": "Discussions",
+    "footer.watch": "Get release pings",
+    "footer.legal": "MIT licensed · no telemetry, no trackers",
+    "footer.status": "All systems normal",
+    "footer.disclaimer": "Sunset Launcher is an independent, third-party launcher. It is not affiliated with, endorsed by, or sponsored by Mojang Studios or Microsoft. Minecraft is a trademark of Mojang Synergies AB, used here only to describe compatibility."
+  };
+
+  const META = {
+    pl: {
+      title: "Sunset Launcher — Minecraft na pełnej prędkości",
+      desc: "Sunset Launcher to darmowy, otwarty launcher Minecrafta stworzony dla jednego celu: wydajności. Do 6,6× więcej klatek, start w sekundę, zero telemetrii. Windows już dostępny — Linux i macOS wkrótce."
+    },
+    en: {
+      title: "Sunset Launcher — Minecraft, at full speed",
+      desc: "Sunset Launcher is a free, open-source Minecraft launcher built for one thing: performance. Up to 6.6× the frames, one-second launches, zero telemetry. Windows available now — Linux and macOS coming soon."
+    }
+  };
+
+  const repoURL = "https://github.com/" + REPO;
+  const downloadBase = RELEASE_TAG === "latest"
+    ? repoURL + "/releases/latest/download"
+    : repoURL + "/releases/download/" + RELEASE_TAG;
+
+  // Repository links
+  document.querySelectorAll("[data-repo]").forEach(a => {
+    const path = a.dataset.repo;
+    a.href = repoURL + (path === "root" ? "" : "/" + path);
+  });
+
+  // Download buttons → direct release assets
+  document.querySelectorAll("[data-dl]").forEach(a => {
+    const asset = ASSETS[a.dataset.dl];
+    if (!asset) return;
+    a.href = downloadBase + "/" + asset;
+  });
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // OS detection — Windows is the build shipping today
+  const detectOS = () => {
+    const raw = (navigator.userAgentData && navigator.userAgentData.platform) ||
+                navigator.platform || navigator.userAgent || "";
+    const s = String(raw).toLowerCase();
+    if (s.includes("win")) return "windows";
+    if (s.includes("mac") || s.includes("iphone") || s.includes("ipad")) return "macos";
+    if (s.includes("linux") || s.includes("x11") || s.includes("ubuntu")) return "linux";
+    return "windows";
+  };
+  const visitorOS = detectOS();
+  const deviceCard = document.querySelector('a.os[data-os="' + visitorOS + '"]');
+  if (deviceCard) {
+    deviceCard.classList.add("os--active");
+    const badge = deviceCard.querySelector("[data-os-badge]");
+    if (badge) badge.hidden = false;
+  }
+
+  /* ── Language switching ─────────────────────────────────────── */
+  const LANG_KEY = "sunset-lang";
+  const i18nNodes = Array.from(document.querySelectorAll("[data-i18n]"));
+  const i18nAria = Array.from(document.querySelectorAll("[data-i18n-aria]"));
+  const plContent = new WeakMap();
+  const plLabels = new WeakMap();
+  i18nNodes.forEach(el => plContent.set(el, el.innerHTML));
+  i18nAria.forEach(el => plLabels.set(el, el.getAttribute("aria-label")));
+
+  function applyLang(lang, persist) {
+    const next = lang === "en" ? "en" : "pl";
+    document.documentElement.setAttribute("lang", next);
+
+    i18nNodes.forEach(el => {
+      const key = el.dataset.i18n;
+      const english = I18N_EN[key];
+      el.innerHTML = next === "en" && english !== undefined ? english : plContent.get(el);
+    });
+    i18nAria.forEach(el => {
+      const key = el.dataset.i18nAria;
+      const english = I18N_EN[key];
+      el.setAttribute("aria-label", next === "en" && english !== undefined ? english : plLabels.get(el));
+    });
+
+    document.title = META[next].title;
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute("content", META[next].desc);
+
+    document.querySelectorAll("[data-lang]").forEach(btn => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.lang === next));
+    });
+
+    if (nav && toggle) {
+      const open = nav.classList.contains("menu-open");
+      toggle.setAttribute("aria-label", next === "en"
+        ? (open ? "Close menu" : "Open menu")
+        : (open ? "Zamknij menu" : "Otwórz menu"));
+    }
+    if (persist) {
+      try { localStorage.setItem(LANG_KEY, next); } catch (err) { /* private mode */ }
+    }
+  }
+
+  document.querySelectorAll("[data-lang]").forEach(btn => {
+    btn.addEventListener("click", () => applyLang(btn.dataset.lang, true));
+  });
+
+  // Scroll reveals
+  const reveals = Array.from(document.querySelectorAll("[data-reveal]"));
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    reveals.forEach(el => el.classList.add("is-in"));
+  } else {
+    const revealIO = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        obs.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    reveals.forEach(el => revealIO.observe(el));
+  }
+
+  // Launcher mock-up: FPS count-up + chart reveal
+  const app = document.getElementById("app");
+  const fpsEl = app ? app.querySelector("[data-count]") : null;
+  const bars = document.getElementById("bars");
+  let appStarted = false;
+
+  function startApp() {
+    if (!app || appStarted) return;
+    appStarted = true;
+    app.classList.add("is-live");
+    if (!fpsEl) return;
+    const target = parseInt(fpsEl.dataset.count, 10) || 0;
+    if (reduceMotion) { fpsEl.textContent = target.toLocaleString("en-US"); return; }
+    const t0 = performance.now();
+    const tick = now => {
+      const p = Math.min(1, (now - t0) / 1600);
+      fpsEl.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString("en-US");
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  if ("IntersectionObserver" in window) {
+    const mediaIO = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        if (entry.target === app) startApp();
+        if (entry.target === bars) bars.classList.add("is-in");
+        mediaIO.unobserve(entry.target);
+      });
+    }, { threshold: 0.2 });
+    if (app) mediaIO.observe(app);
+    if (bars) mediaIO.observe(bars);
+  } else {
+    startApp();
+    if (bars) bars.classList.add("is-in");
+  }
+
+  // Nav background + scroll progress
+  const nav = document.getElementById("nav");
+  const progress = document.getElementById("progress");
+  let rafPending = false;
+
+  function onScroll() {
+    const y = window.scrollY || window.pageYOffset;
+    if (nav) nav.classList.toggle("is-scrolled", y > 8);
+    if (progress) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? Math.min(100, (y / max) * 100) : 0;
+      progress.style.setProperty("--progress", pct.toFixed(2) + "%");
+    }
+  }
+  window.addEventListener("scroll", () => {
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(() => { onScroll(); rafPending = false; });
+  }, { passive: true });
+  onScroll();
+
+  // Mobile menu
+  const toggle = document.getElementById("nav-toggle");
+  const menu = document.getElementById("nav-menu");
+  function setMenu(open) {
+    if (!nav || !toggle) return;
+    nav.classList.toggle("menu-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    const isEN = document.documentElement.lang === "en";
+    toggle.setAttribute("aria-label", isEN
+      ? (open ? "Close menu" : "Open menu")
+      : (open ? "Zamknij menu" : "Otwórz menu"));
+  }
+  if (toggle) {
+    toggle.addEventListener("click", () => setMenu(!nav.classList.contains("menu-open")));
+  }
+  if (menu) {
+    menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+  }
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && nav && nav.classList.contains("menu-open")) {
+      setMenu(false);
+      if (toggle) toggle.focus();
+    }
+  });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 880) setMenu(false);
+  });
+
+  // Pointer parallax on the launcher mock-up
+  const stage = document.querySelector(".stage");
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (app && stage && finePointer && !reduceMotion) {
+    stage.addEventListener("pointermove", e => {
+      const r = stage.getBoundingClientRect();
+      const px = ((e.clientX - r.left) / r.width) * 2 - 1;
+      const py = ((e.clientY - r.top) / r.height) * 2 - 1;
+      app.style.setProperty("--px", px.toFixed(3));
+      app.style.setProperty("--py", py.toFixed(3));
+    });
+    stage.addEventListener("pointerleave", () => {
+      app.style.setProperty("--px", "0");
+      app.style.setProperty("--py", "0");
+    });
+  }
+
+  // Cursor spotlight on feature cards
+  if (finePointer && !reduceMotion) {
+    document.querySelectorAll(".card").forEach(card => {
+      card.addEventListener("pointermove", e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+        card.style.setProperty("--my", (e.clientY - r.top) + "px");
+      });
+    });
+  }
+
+  // FAQ: one open at a time
+  const faqs = Array.from(document.querySelectorAll(".faq details"));
+  faqs.forEach(d => d.addEventListener("toggle", () => {
+    if (d.open) faqs.forEach(other => { if (other !== d) other.open = false; });
+  }));
+
+  // Year
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+
+  // Initial language: ?lang=… → saved preference → Polish
+  let initialLang = "pl";
+  try {
+    const queryLang = new URLSearchParams(location.search).get("lang");
+    initialLang = (queryLang === "en" || queryLang === "pl")
+      ? queryLang
+      : (localStorage.getItem(LANG_KEY) || "pl");
+  } catch (err) {
+    initialLang = "pl";
+  }
+  applyLang(initialLang, false);
+})();
+</script>
+</body>
+</html>
